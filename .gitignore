@@ -1,0 +1,29 @@
+# conference templates — not ours to redistribute
+turing2012.cls
+AISB.bst
+
+# tooling
+.claude/
+.project-planner/
+.superpowers/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# LaTeX build artefacts
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# large data and generated outputs
+data/
+results/
+*.gdf
+*.mat
+*.h5
