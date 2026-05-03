@@ -33,29 +33,60 @@
 Uncertainty--Explanation Alignment for EEG Models\\
 Under Artefact and Explainer Perturbations}
 
-\author{Yaw Osei Adjei\inst{1} \and Papa Adarkwa Agyapong\inst{2} \and Kofi Boateng-Osei\inst{3} \and Micheal Boadi\inst{4} \and Abdul Rashid Seidu Amadu\inst{1} \and Kwabena Kissiedu\inst{5} \and Jeffrey Frimpong Kyei\inst{6} \and Philip Amponsah Baning\inst{7}
-\institute{%
-  Kwame Nkrumah University of Science and Technology, Kumasi, Ghana\\
-  \texttt{adjeiyawosei@gmail.com, rashidabdul8421@gmail.com\}
-\and
-  University of Buckingham, Buckingham, UK\\
-  \texttt{adarkwaagyapong123@gmail.com}
-\and
-  Independent Researcher, Accra, Ghana\\
-  \texttt{kdboatengosei@gmail.com}
-\and
-  Responsible AI Lab, Kwame Nkrumah University of Science and Technology, Kumasi, Ghana\\
-  \texttt{mboadi225@gmail.com}
-\and
-  Independent Researcher, Kumasi, Ghana\\
-  \texttt{kissiedukwabena4@gmail.com}
-\and
-  Universit\"{a}t Klagenfurt, Klagenfurt, Austria\\
-  \texttt{jeffreykyeifrimpong@gmail.com}
-\and
-  Grambling State University, Grambling, LA, USA\\
-  \texttt{pbaning@gsumail.gram.edu}%
-}}
+\author{%
+\begin{tabular}{c@{\hskip 3em}c}
+\begin{tabular}[t]{c}
+Yaw Osei Adjei \\[2pt]
+Kwame Nkrumah Univ.\ of Science and Technology \\
+Kumasi, Ghana \\
+\texttt{adjeiyawosei@gmail.com}
+\end{tabular} &
+\begin{tabular}[t]{c}
+Papa Adarkwa Agyapong \\[2pt]
+University of Buckingham \\
+Buckingham, UK \\
+\texttt{adarkwaagyapong123@gmail.com}
+\end{tabular} \\[1.5em]
+%
+\begin{tabular}[t]{c}
+Kofi Boateng-Osei \\[2pt]
+Independent Researcher \\
+Accra, Ghana \\
+\texttt{kdboatengosei@gmail.com}
+\end{tabular} &
+\begin{tabular}[t]{c}
+Micheal Boadi \\[2pt]
+Responsible AI Lab, KNUST \\
+Kumasi, Ghana \\
+\texttt{mboadi225@gmail.com}
+\end{tabular} \\[1.5em]
+%
+\begin{tabular}[t]{c}
+Abdul Rashid Seidu Amadu \\[2pt]
+Kwame Nkrumah Univ.\ of Science and Technology \\
+Kumasi, Ghana \\
+\texttt{rashidabdul8421@gmail.com}
+\end{tabular} &
+\begin{tabular}[t]{c}
+Kwabena Kissiedu \\[2pt]
+Independent Researcher \\
+Kumasi, Ghana \\
+\texttt{kissiedukwabena4@gmail.com}
+\end{tabular} \\[1.5em]
+%
+\begin{tabular}[t]{c}
+Jeffrey Frimpong Kyei \\[2pt]
+Universit\"{a}t Klagenfurt \\
+Klagenfurt, Austria \\
+\texttt{jeffreykyeifrimpong@gmail.com}
+\end{tabular} &
+\begin{tabular}[t]{c}
+Philip Amponsah Baning \\[2pt]
+Grambling State University \\
+Grambling, LA, USA \\
+\texttt{pbaning@gsumail.gram.edu}
+\end{tabular}
+\end{tabular}}
 
 \maketitle
 \bibliographystyle{AISB}
@@ -91,6 +122,13 @@ We instantiate this protocol on EEG-based brain--computer interfaces. EEG provid
   \item A \textbf{transparency control mechanism}: abstain-to-explain, which withholds attribution maps above an uncertainty threshold and measurably improves the faithfulness of retained explanations (Section~\ref{sec:abstain}).
   \item Empirical evidence on the BCI Competition~IV~2a dataset showing that deep ensembles yield the most audit-compliant explanations and that specific artefact families produce systematic transparency failures (Section~\ref{sec:results}).
 \end{enumerate}
+
+\begin{figure*}[tb]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/fig1_pipeline.pdf}
+    \caption{Transparency audit pipeline overview. Raw input $\mathbf{x}$ is processed by the model and UQ module. The $\PiE$ branch generates temporal occlusion attributions. The $\PiA$ branch injects artefacts at escalating severity. Transparency diagnostics ($\rho_{\text{align}}$, $\mathcal{M}$, MisRate) audit explanation validity at their intersection. The abstain-to-explain control withholds attributions when entropy exceeds threshold $q$.}
+    \label{fig:pipeline}
+\end{figure*}
 
 
 % ======================= 2. RELATED WORK =======================
@@ -364,12 +402,12 @@ ShallowConvNet & Deep Ensemble & 0.246 & 0.437 & 0.543 & 0.544 & 0.319 & 0.386 &
 \paragraph{Alignment.}
 Figure~\ref{fig:alignment} shows the trial-level scatter of predictive entropy against Deletion AUC for the deep ensemble method. The binned trend and Spearman $\rho$ confirm a clear directional relationship: higher uncertainty corresponds to worse faithfulness. This is measurable---$\rho_{\text{align}} = 0.302$ for EEGNet deep ensembles and $0.386$ for ShallowConvNet---directly supporting the transparency contract.
 
-\begin{figure}[tb]
+\begin{figure*}[tb]
     \centering
-    \includegraphics[width=\columnwidth]{figures/fig4_alignment.pdf}
+    \includegraphics[width=0.85\textwidth]{figures/fig4_alignment.pdf}
     \caption{Uncertainty--faithfulness alignment for deep ensemble on BCI~IV~2a. Scatter of predictive entropy vs Deletion AUC (lower AUC = more faithful) across all subjects and severity levels, with binned trend and Spearman $\rho$. Positive $\rho$ confirms audit-compliant behaviour.}
     \label{fig:alignment}
-\end{figure}
+\end{figure*}
 
 \paragraph{Misalignment.}
 The misalignment rate for EEGNet deep ensembles is $0.101$---approximately 10\% of trials produce attribution maps that are sharply concentrated (top-3 mass above $Q_{75}$) despite predictive entropy being in the top quartile. For ShallowConvNet this rises to $0.109$. These are concrete instances where a user would be shown a confident, focused attribution map while the model is effectively guessing.
@@ -405,21 +443,21 @@ Figure~\ref{fig:abstain} demonstrates the abstain-to-explain control. The left p
 
 Table~\ref{tab:main} reports abstain gain $\Delta = 0.011$ (EEGNet) and $0.010$ (ShallowConvNet). These positive values confirm that the retained set has lower mean Deletion AUC than the full set: the abstain policy filters out the least faithful explanations, measurably improving the quality of explanations presented to users.
 
-\begin{figure}[tb]
+\begin{figure*}[tb]
     \centering
-    \includegraphics[width=0.98\columnwidth]{figures/fig5_abstain.pdf}
+    \includegraphics[width=0.85\textwidth]{figures/fig5_abstain.pdf}
     \caption{Abstain-to-explain as transparency control. \textbf{Left:} Risk--coverage curve showing monotonic risk reduction. \textbf{Right:} Mean Deletion AUC on retained set vs abstained fraction; marker indicates the 20\% operating point. Deep ensemble, BCI~IV~2a. The abstain policy enforces the transparency contract: when validity is in doubt, the explanation is withheld.}
     \label{fig:abstain}
-\end{figure}
+\end{figure*}
 
 Figure~\ref{fig:qualitative} provides a canonical instance of the transparency failure. Under clean conditions, the temporal occlusion explainer produces a physiologically plausible attribution concentrated in sensorimotor bands, and the model reports low entropy. Under severe EOG corruption, the model's entropy spikes---yet the explainer still produces a sharp, specific attribution over the artefact. The deep ensemble's elevated uncertainty signal enables the abstain-to-explain control to suppress this output.
 
-\begin{figure}[tb]
+\begin{figure*}[tb]
     \centering
-    \includegraphics[width=\columnwidth]{figures/fig6_qualitative.pdf}
+    \includegraphics[width=0.9\textwidth]{figures/fig6_qualitative.pdf}
     \caption{Qualitative transparency failure and mitigation. \textbf{Top:} Clean trial---low entropy, faithful attribution (low Deletion AUC). \textbf{Bottom:} EOG-corrupted trial---high entropy, sharp-but-wrong attribution targeting the artefact (high Deletion AUC). The deep ensemble's elevated uncertainty triggers the abstain-to-explain policy.}
     \label{fig:qualitative}
-\end{figure}
+\end{figure*}
 
 
 % ======================= TRANSPARENCY CONTRACT SUMMARY =======================
@@ -449,13 +487,6 @@ Abstain flag & Entropy $\geq q$ triggers withholding & Abstain gain $\Delta$ & F
 \subsection{Protocol Overview}
 
 Figure~\ref{fig:pipeline} provides a schematic overview of the transparency audit pipeline.
-
-\begin{figure}[tb]
-    \centering
-    \includegraphics[width=\columnwidth]{figures/fig1_pipeline.pdf}
-    \caption{Transparency audit pipeline overview. Raw input $\mathbf{x}$ is processed by the model and UQ module. The $\PiE$ branch generates temporal occlusion attributions. The $\PiA$ branch injects artefacts at escalating severity. Transparency diagnostics ($\rho_{\text{align}}$, $\mathcal{M}$, MisRate) audit explanation validity at their intersection. The abstain-to-explain control withholds attributions when entropy exceeds threshold $q$.}
-    \label{fig:pipeline}
-\end{figure}
 
 
 % ======================= 7. DISCUSSION =======================
